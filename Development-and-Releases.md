@@ -1,74 +1,134 @@
-# Development, Contribution, and Releases
+# Development, Releases, and Licensing
 
-## Project Identity
+## 1. Development Repository
 
-- **Project:** DaftarKar
-- **Publisher:** Payam System
-- **Official website:** https://psqh.ir/
-- **Repository:** https://github.com/payamsystem/DaftarKar-Private
-- **Primary branch:** `main`
+- Active repository: [[payamsystem/DaftarKar-Private](https://github.com/payamsystem/DaftarKar-Private)](https://github.com/payamsystem/DaftarKar-Private)
+- Permanent development branch: `main`
+- Topic branches should be short-lived and focused.
+- Development changes must remain in the active repository.
+- Historical commits, contributor records, tags, and workflow runs must remain accurate and unchanged.
 
-## Development Workflow
+Do not publish builds or artifacts without explicit project-owner approval.
 
-The project uses GitHub for source control and automated workflows.
+## 2. Development Workflow
 
-Development should follow these principles:
+Before a change is merged into `main`:
 
-1. Keep `main` as the permanent integration branch.
-2. Use focused branches for individual changes.
-3. Review dependencies and possible regressions before modifying shared components.
-4. Keep documentation synchronized with actual implementation.
-5. Preserve database migration history.
-6. Do not claim a feature is complete based only on source code or a successful build.
+1. Review the complete diff.
+2. Check dependencies and effects on existing modules.
+3. Review database migrations and Backup/Restore compatibility when relevant.
+4. Check licensing and third-party notices.
+5. Run the required validation after the project owner authorizes testing.
+6. Confirm that no secrets, signing keys, or personal data are included.
 
-## Verification and Testing
+A successful documentation update does not imply that application tests or platform builds have been run.
 
-Testing must distinguish between:
+## 3. Release Requirements
 
-- Static analysis and type checking
-- Unit and integration tests
-- End-to-end tests
-- Native platform builds
-- Installation and upgrade checks
-- Offline and data-persistence verification
-- Cross-platform compatibility
+Every release must be traceable to:
 
-A green CI workflow is useful evidence, but it does not replace real-device and real-installation testing.
+- Platform and version.
+- Full source commit SHA.
+- Artifact filename.
+- SHA-256 checksum.
+- Signing and certificate status.
+- CI and test results.
+- Installation and upgrade verification.
 
-## Release Requirements
+Build, CI validation, Release publication, and real-device installation are separate milestones.
 
-Before a production release:
+Existing releases must not be silently replaced or rewritten.
 
-- Confirm the release version and changelog.
-- Review all applicable third-party licenses and notices.
-- Generate and inspect platform artifacts.
-- Sign packages where required.
-- Complete macOS notarization where applicable.
-- Verify Android and iOS signing and distribution requirements.
-- Publish checksums and release notes.
-- Verify installation and upgrade behavior.
-- Keep a record of the source commit used for each release.
+## 4. Independent Platform Release Tracks
 
-## Licensing
+Each platform has an independent release version:
 
-The project-owned code is intended to be distributed under **GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)**.
+- `web/vMAJOR.MINOR.PATCH`
+- `windows/vMAJOR.MINOR.PATCH`
+- `linux/vMAJOR.MINOR.PATCH`
+- `android/vMAJOR.MINOR.PATCH`
+- `macos/vMAJOR.MINOR.PATCH`
+- `ios/vMAJOR.MINOR.PATCH`
 
-Third-party components remain subject to their respective licenses and notices.
+A change to one platform's release does not automatically release or upgrade another platform.
 
-Previously distributed versions and copies under earlier licenses are not automatically relicensed by changing the current repository license file. See `OWNERSHIP_AND_PROVENANCE.md` and `THIRD_PARTY_NOTICES.md` for the project's documented licensing and provenance information.
+See the [[Platform Release Policy](https://github.com/payamsystem/DaftarKar-Private/blob/main/daftar/docs/PLATFORM_RELEASE_POLICY.md)](https://github.com/payamsystem/DaftarKar-Private/blob/main/daftar/docs/PLATFORM_RELEASE_POLICY.md).
 
-## Project Planning
+## 5. Project Identity
 
-Use these documents as the authoritative project records:
+The intended project-facing developer and publisher identity is:
 
-- `daftar/docs/ROADMAP.md`
-- `daftar/docs/PROJECT_STATUS.md`
-- `daftar/docs/OWNERSHIP_AND_PROVENANCE.md`
-- `THIRD_PARTY_NOTICES.md`
-- `CONTRIBUTING.md`
+**Payam System**
 
-## Maintenance
+Official website: https://psqh.ir/
 
-Keep this Wiki synchronized with the repository. When implementation or release status changes, update the corresponding documentation and link to the relevant source, issue, or release.
+The identity transition is proposed in PR #25. Until that pull request is merged, the default `main` branch must not be described as already containing the complete identity transition.
 
-Maintained by **Payam System**.
+## 6. License Transition — Important Status
+
+### Current default branch
+
+The repository's current default branch is `main`. Its existing MIT license remains in effect until an approved licensing change is merged.
+
+### Proposed future license
+
+PR [[#25 — Align DaftarKar identity and project-owned code licensing with Payam System](https://github.com/payamsystem/DaftarKar-Private/pull/25)](https://github.com/payamsystem/DaftarKar-Private/pull/25) proposes:
+
+- GNU Affero General Public License v3.0 or any later version (`AGPL-3.0-or-later`) for project-owned code controlled by Payam System.
+- Payam System as the project-facing developer and publisher.
+- Updated copyright and package metadata.
+- Updated ownership, provenance, and contributor documentation.
+
+**Live PR status at the time of this documentation update:**
+
+- State: Open
+- Draft: Yes
+- Merged: No
+- Base branch: `main`
+- Head branch: `branding/payamsystem-license-transition`
+
+Therefore, AGPL is the proposed license transition on the PR branch, not yet the effective license declaration on `main`.
+
+### Historical MIT grants
+
+Replacing a LICENSE file does not retroactively revoke permissions already granted under MIT.
+
+Previously published copies and versions remain subject to the licenses under which they were distributed. Historical commits, tags, and workflow records must not be rewritten to create a misleading ownership or licensing history.
+
+### Third-party components
+
+Third-party libraries, fonts, icons, SDKs, generated assets, and other external components retain their own licenses and notices.
+
+They must not be relicensed as Payam System-owned code merely because they are included in DaftarKar.
+
+The dependency and attribution inventory in `THIRD_PARTY_NOTICES.md` is not yet complete. A complete license review and versioned SBOM remain release-readiness requirements.
+
+## 7. Ownership and Provenance
+
+The project's ownership and provenance documentation must distinguish:
+
+- Project-owned code.
+- Third-party code and assets.
+- Historical license grants.
+- New contributions.
+- Release artifacts and their source commits.
+
+See:
+
+- [[Ownership and Provenance](https://github.com/payamsystem/DaftarKar-Private/blob/main/daftar/docs/OWNERSHIP_AND_PROVENANCE.md)](https://github.com/payamsystem/DaftarKar-Private/blob/main/daftar/docs/OWNERSHIP_AND_PROVENANCE.md)
+- [[Third-Party Notices](https://github.com/payamsystem/DaftarKar-Private/blob/main/THIRD_PARTY_NOTICES.md)](https://github.com/payamsystem/DaftarKar-Private/blob/main/THIRD_PARTY_NOTICES.md)
+- [[Contributing Guide](https://github.com/payamsystem/DaftarKar-Private/blob/main/CONTRIBUTING.md)](https://github.com/payamsystem/DaftarKar-Private/blob/main/CONTRIBUTING.md)
+- [[PR #25](https://github.com/payamsystem/DaftarKar-Private/pull/25)](https://github.com/payamsystem/DaftarKar-Private/pull/25)
+
+## 8. Documentation Maintenance
+
+Update the relevant documentation whenever a verified change affects:
+
+- Architecture.
+- Platform readiness.
+- Data storage or synchronization.
+- Licensing and ownership.
+- CI and release procedures.
+- Security and privacy requirements.
+
+The Wiki provides an overview. Repository documents remain the technical source of
