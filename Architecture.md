@@ -1,0 +1,15 @@
+<html><body>
+<!--StartFragment--><h1><span>DaftarKar Architecture</span></h1><h2><span>Overview</span></h2><p><span>DaftarKar follows a </span><strong><span>Local-First</span></strong><span> architecture. Operational data is stored locally on the user's device, and the application does not require a permanent network connection for basic operation.</span></p><h2><span>Main Architectural Layers</span></h2>
+Layer | Technology / Responsibility
+-- | --
+User Interface | React, TypeScript, Vite
+Local Data | Dexie and IndexedDB
+Native Shell | Tauri 2 and Rust
+Domain | Business rules and domain models
+Services | Application operations and use-case coordination
+Platform | Web and operating-system adapters
+Synchronization | Sync infrastructure and contracts; a complete network sync service is not yet operational
+
+<h2><span>Important Source Directories</span></h2><ul><li><p><code><span>src/db</span></code><span> — Local database and schema</span></p></li><li><p><code><span>src/services</span></code><span> — Application services</span></p></li><li><p><code><span>src/domain</span></code><span> — Domain models and business rules</span></p></li><li><p><code><span>src/store</span></code><span> — Application state and selectors</span></p></li><li><p><code><span>src/platform</span></code><span> — Platform adapters and platform-specific behavior</span></p></li><li><p><code><span>src/sync</span></code><span> — Synchronization contracts and components</span></p></li></ul><h2><span>Architectural Principles</span></h2><ol start="1"><li><p><span>Database schema changes must use incremental migrations. Published migrations must not be modified in place.</span></p></li><li><p><span>Data changes must remain compatible with Backup, Restore, and recovery procedures.</span></p></li><li><p><span>Shared application code should avoid unnecessary direct platform detection. Platform differences belong behind platform adapters.</span></p></li><li><p><span>Synchronization design must address idempotency, change ordering, workspace access control, and conflict resolution.</span></p></li><li><p><span>The existence of an Outbox structure does not mean network synchronization is operational.</span></p></li></ol><h2><span>Reference Documentation</span></h2><p><span>For implementation details, consult the project repository:</span></p><ul><li><p><code><span>daftar/docs/ROADMAP.md</span></code></p></li><li><p><code><span>daftar/docs/PROJECT_STATUS.md</span></code></p></li><li><p><code><span>daftar/docs/ARCHITECTURE_SYNC.md</span></code></p></li><li><p><code><span>daftar/docs/SYNC_ENTITY_MATRIX.md</span></code></p></li><li><p><code><span>daftar/docs/SYNC_SCOPE_AND_PLATFORM_AUDIT.md</span></code></p></li></ul><p><span>Repository: </span><a href="https://github.com/payamsystem/DaftarKar-Private"><span>https://github.com/payamsystem/DaftarKar-Private</span></a></p><!--EndFragment-->
+</body>
+</html>
